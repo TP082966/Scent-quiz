@@ -1,0 +1,519 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Scent Team Are You?</title>
+
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222222;
+            background: linear-gradient(135deg, #f6f1e8 0%, #e9ddca 100%);
+        }
+
+        .quiz-wrapper {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: #ffffff;
+            border: 1px solid #ded3c2;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(56, 42, 24, 0.16);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            padding: 30px 30px 22px 30px;
+            text-align: center;
+            color: #ffffff;
+            background: #1f1a17;
+        }
+
+        .quiz-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 30px;
+            line-height: 1.2;
+        }
+
+        .quiz-header p {
+            margin: 0;
+            color: #e7dccb;
+            font-size: 15px;
+        }
+
+        .quiz-body {
+            padding: 30px;
+        }
+
+        .progress-info {
+            margin-bottom: 10px;
+            color: #6b625b;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        #questionNumber {
+            float: left;
+        }
+
+        #progressPercent {
+            float: right;
+        }
+
+        .progress-track {
+            height: 9px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #eee8df;
+        }
+
+        .progress-bar {
+            width: 20%;
+            height: 100%;
+            border-radius: 999px;
+            background: #b88a44;
+            transition: width 0.25s ease;
+        }
+
+        .question-title {
+            margin: 0 0 24px 0;
+            text-align: center;
+            color: #2c251f;
+            font-size: 27px;
+            line-height: 1.3;
+        }
+
+        .answers {
+            margin-left: -8px;
+            margin-right: -8px;
+            text-align: center;
+        }
+
+        .answer-option {
+            position: relative;
+            display: inline-block;
+            width: 47%;
+            margin: 0 1% 16px 1%;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .answer-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .answer-option label {
+            display: block;
+            padding: 24px 16px;
+            border: 2px solid #ddd3c5;
+            border-radius: 14px;
+            background: #fbf8f3;
+            color: #302821;
+            text-align: center;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .answer-option label:hover {
+            border-color: #b88a44;
+            transform: translateY(-2px);
+        }
+
+        .answer-option input:checked + label {
+            border-color: #b88a44;
+            color: #ffffff;
+            background: #b88a44;
+            box-shadow: 0 8px 18px rgba(184, 138, 68, 0.28);
+        }
+
+        .message {
+            min-height: 22px;
+            margin-top: 16px;
+            color: #a33a2c;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .button-row {
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .quiz-button {
+            min-width: 120px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-button {
+            float: left;
+            color: #332c26;
+            background: #e9e1d6;
+        }
+
+        .next-button {
+            float: right;
+            color: #ffffff;
+            background: #1f1a17;
+        }
+
+        .restart-button {
+            color: #ffffff;
+            background: #1f1a17;
+        }
+
+        .quiz-button:hover {
+            opacity: 0.9;
+        }
+
+        .result-panel {
+            display: none;
+            padding: 10px 0 0 0;
+            text-align: center;
+        }
+
+        .result-label {
+            margin-bottom: 10px;
+            color: #8a6a3b;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .result-name {
+            margin: 0 0 14px 0;
+            color: #1f1a17;
+            font-size: 36px;
+            line-height: 1.2;
+        }
+
+        .result-description {
+            max-width: 530px;
+            margin: 0 auto 24px auto;
+            color: #625951;
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .result-traits {
+            display: inline-block;
+            margin-bottom: 26px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            color: #6c4f25;
+            background: #f1e5d2;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            text-align: center;
+            color: #71675f;
+            font-size: 12px;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .quiz-header,
+            .quiz-body {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .quiz-header h1 {
+                font-size: 25px;
+            }
+
+            .question-title {
+                font-size: 23px;
+            }
+
+            .answer-option {
+                display: block;
+                width: auto;
+                margin-left: 8px;
+                margin-right: 8px;
+            }
+
+            .answer-option label {
+                padding: 18px 14px;
+            }
+
+            .result-name {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-wrapper">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <h1>Which Scent Team Are You?</h1>
+                <p>Choose the answer that feels most like you.</p>
+            </div>
+
+            <div class="quiz-body">
+                <div id="quizPanel">
+                    <div class="progress-info">
+                        <span id="questionNumber">Question 1 of 5</span>
+                        <span id="progressPercent">20%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+
+                    <h2 id="questionTitle" class="question-title"></h2>
+                    <div id="answers" class="answers"></div>
+                    <div id="message" class="message"></div>
+
+                    <div class="button-row">
+                        <button id="backButton" class="quiz-button back-button" type="button">Back</button>
+                        <button id="nextButton" class="quiz-button next-button" type="button">Next</button>
+                    </div>
+                </div>
+
+                <div id="resultPanel" class="result-panel">
+                    <div class="result-label">Your scent personality is</div>
+                    <h2 id="resultName" class="result-name"></h2>
+                    <p id="resultDescription" class="result-description"></p>
+                    <div id="resultTraits" class="result-traits"></div>
+                    <br>
+                    <button id="restartButton" class="quiz-button restart-button" type="button">Take Quiz Again</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">Scent Personality Quiz</div>
+    </div>
+
+    <script type="text/javascript">
+        var questions = [
+            {
+                question: "Do you prefer fresh or sweet scents?",
+                options: [
+                    { text: "Fresh", scores: { khadlaj: 2 } },
+                    { text: "Sweet", scores: { lattafa: 2 } }
+                ]
+            },
+            {
+                question: "When do you usually wear perfume?",
+                options: [
+                    { text: "Night", scores: { ahmed: 1, ajmal: 1 } },
+                    { text: "Day", scores: { lattafa: 1, khadlaj: 1 } }
+                ]
+            },
+            {
+                question: "Where would you most likely wear it?",
+                options: [
+                    { text: "Office", scores: { lattafa: 1, khadlaj: 1 } },
+                    { text: "Date", scores: { ahmed: 1, ajmal: 1 } }
+                ]
+            },
+            {
+                question: "Do you prefer a strong or soft scent?",
+                options: [
+                    { text: "Strong", scores: { ahmed: 1, ajmal: 1 } },
+                    { text: "Soft", scores: { lattafa: 1, khadlaj: 1 } }
+                ]
+            },
+            {
+                question: "Which style feels more like you?",
+                options: [
+                    { text: "Luxury", scores: { ajmal: 2 } },
+                    { text: "Woody", scores: { ahmed: 2 } }
+                ]
+            }
+        ];
+
+        var results = {
+            khadlaj: {
+                name: "Team Khadlaj",
+                description: "You enjoy clean, fresh and easy-to-wear scents. Your style is polished, calm and perfect for daytime or the office.",
+                traits: "Fresh • Day • Office • Soft"
+            },
+            ahmed: {
+                name: "Team Ahmed Al Maghribi",
+                description: "You prefer deep, confident and memorable fragrances. Your scent style is bold, woody and made for nights and special dates.",
+                traits: "Woody • Night • Date • Strong"
+            },
+            lattafa: {
+                name: "Team Lattafa",
+                description: "You are drawn to sweet, comfortable and approachable scents. Your fragrance personality is friendly, smooth and ideal for daily wear.",
+                traits: "Sweet • Day • Office • Soft"
+            },
+            ajmal: {
+                name: "Team Ajmal",
+                description: "You appreciate luxurious and powerful fragrances. Your style feels elegant, sophisticated and best suited to evenings and special occasions.",
+                traits: "Luxury • Night • Date • Strong"
+            }
+        };
+
+        var currentQuestion = 0;
+        var selectedAnswers = [];
+
+        var questionTitle = document.getElementById("questionTitle");
+        var answersContainer = document.getElementById("answers");
+        var questionNumber = document.getElementById("questionNumber");
+        var progressPercent = document.getElementById("progressPercent");
+        var progressBar = document.getElementById("progressBar");
+        var message = document.getElementById("message");
+        var backButton = document.getElementById("backButton");
+        var nextButton = document.getElementById("nextButton");
+        var restartButton = document.getElementById("restartButton");
+        var quizPanel = document.getElementById("quizPanel");
+        var resultPanel = document.getElementById("resultPanel");
+
+        function showQuestion() {
+            var questionData = questions[currentQuestion];
+            var percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+            var html = "";
+            var i;
+
+            questionTitle.innerHTML = questionData.question;
+            questionNumber.innerHTML = "Question " + (currentQuestion + 1) + " of " + questions.length;
+            progressPercent.innerHTML = percent + "%";
+            progressBar.style.width = percent + "%";
+            message.innerHTML = "";
+
+            for (i = 0; i < questionData.options.length; i++) {
+                html += '<div class="answer-option">';
+                html += '<input type="radio" name="answer" id="answer' + i + '" value="' + i + '"';
+
+                if (selectedAnswers[currentQuestion] === i) {
+                    html += ' checked="checked"';
+                }
+
+                html += '>';
+                html += '<label for="answer' + i + '">' + questionData.options[i].text + '</label>';
+                html += '</div>';
+            }
+
+            answersContainer.innerHTML = html;
+            backButton.style.visibility = currentQuestion === 0 ? "hidden" : "visible";
+            nextButton.innerHTML = currentQuestion === questions.length - 1 ? "See My Team" : "Next";
+        }
+
+        function getSelectedOption() {
+            var answerInputs = document.getElementsByName("answer");
+            var i;
+
+            for (i = 0; i < answerInputs.length; i++) {
+                if (answerInputs[i].checked) {
+                    return parseInt(answerInputs[i].value, 10);
+                }
+            }
+
+            return -1;
+        }
+
+        function calculateResult() {
+            var totals = {
+                khadlaj: 0,
+                ahmed: 0,
+                lattafa: 0,
+                ajmal: 0
+            };
+
+            var i;
+            var brand;
+            var selectedOption;
+            var selectedScores;
+            var winningBrand = "khadlaj";
+            var highestScore = -1;
+
+            for (i = 0; i < selectedAnswers.length; i++) {
+                selectedOption = questions[i].options[selectedAnswers[i]];
+                selectedScores = selectedOption.scores;
+
+                for (brand in selectedScores) {
+                    if (selectedScores.hasOwnProperty(brand)) {
+                        totals[brand] += selectedScores[brand];
+                    }
+                }
+            }
+
+            for (brand in totals) {
+                if (totals.hasOwnProperty(brand) && totals[brand] > highestScore) {
+                    highestScore = totals[brand];
+                    winningBrand = brand;
+                }
+            }
+
+            return winningBrand;
+        }
+
+        function showResult() {
+            var winningBrand = calculateResult();
+            var result = results[winningBrand];
+
+            quizPanel.style.display = "none";
+            resultPanel.style.display = "block";
+
+            document.getElementById("resultName").innerHTML = result.name;
+            document.getElementById("resultDescription").innerHTML = result.description;
+            document.getElementById("resultTraits").innerHTML = result.traits;
+        }
+
+        nextButton.onclick = function () {
+            var selectedOption = getSelectedOption();
+
+            if (selectedOption === -1) {
+                message.innerHTML = "Please choose one answer before continuing.";
+                return;
+            }
+
+            selectedAnswers[currentQuestion] = selectedOption;
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        };
+
+        backButton.onclick = function () {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        };
+
+        restartButton.onclick = function () {
+            currentQuestion = 0;
+            selectedAnswers = [];
+            resultPanel.style.display = "none";
+            quizPanel.style.display = "block";
+            showQuestion();
+        };
+
+        showQuestion();
+    </script>
+</body>
+</html>
